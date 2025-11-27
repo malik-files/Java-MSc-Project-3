@@ -52,6 +52,12 @@ public class MandelbrotModel {
         
     }
 
+    public void calculateMandelbrot(double initialMinReal, double initialMaxReal,double initialMinImaginary, double initialMaxImaginary, int initialMaxIterations, double defaultRadiusSquared) {
+        
+        this.mandelbrotData = calculator.calcMandelbrotSet(xResolution, yResolution, initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, initialMaxIterations, defaultRadiusSquared);
+        
+    }
+
     
     
     public BufferedImage getImage() {
@@ -61,7 +67,7 @@ public class MandelbrotModel {
          * Last accessed: 27/11/2025 
          */
 
-        calculateMandelbrot();
+        calculateMandelbrot(initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, initialMaxIterations, defaultRadiusSquared);
         int width = xResolution;
         int height = yResolution;
 
@@ -82,6 +88,44 @@ public class MandelbrotModel {
         //////////end of adapted code//////////////
         return img;
     }
+
+    public void zoom(double mouseEnteredFromLeftX, double mouseEnteredfromLeftY, double mouseReleasedFromTopX, double mouseReleasedFromTopY) {
+        
+       double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
+       System.out.println("Absolute value x: " + absoluteValueX);
+       double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
+
+       
+       this.initialMaxReal = this.initialMinReal  +(mouseReleasedFromTopX*absoluteValueX);
+       System.out.println("INITIAL Max REAL: " + initialMaxReal);
+       this.initialMinReal  += (mouseEnteredFromLeftX*absoluteValueX);
+       System.out.println("INITIAL MIN REAL: " + initialMinReal);
+       
+       this.initialMaxImaginary = this.initialMinImaginary + (mouseReleasedFromTopY*absoluteValueY);
+       System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
+       this.initialMinImaginary += (mouseEnteredfromLeftY*absoluteValueY);
+       System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
+        
+    }
+
+    /**
+     * Could help for pan!
+     *     public void zoom(double mouseEnteredFromLeftX, double mouseEnteredfromLeftY, double mouseReleasedFromTopX, double mouseReleasedFromTopY) {
+        
+       double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
+       System.out.print("Absolute value x: " + absoluteValueX);
+       double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
+
+       this.initialMinReal  += (mouseEnteredFromLeftX*absoluteValueX);
+       System.out.println("INITIAL MIN REAL: " + initialMinReal);
+       this.initialMaxReal += (mouseReleasedFromTopX*absoluteValueX);
+
+       this.initialMinImaginary += (mouseEnteredfromLeftY*absoluteValueY);
+       this.initialMaxImaginary += (mouseReleasedFromTopY*absoluteValueY);
+        
+    }
+     * 
+     */
 
 
 

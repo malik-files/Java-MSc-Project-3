@@ -177,19 +177,34 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         System.out.println("Mouse pressed: " + e.getX() + " " + e.getY());
         
     }
+
+    private double distanceAwayFromLeftX;
+    private double distanceAwayFromRightX;
+    private double distanceAwayFromRightY;
+    private double distanceAwayFromLeftY;
+    private int[] coordinates;
+
     @Override
     public void mouseReleased(MouseEvent e) {
         
         mouseReleasedX = e.getX();
         mouseReleasedY = e.getY();
 
+
+
         System.out.println("Mouse released: " + e.getX() + " " + e.getY());
         DrawSquare drawSquare = new DrawSquare(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
-        BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
+        
+        //BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
         setView.removeAll();
-        ExPanel exPanel = new ExPanel(newImg);
+        if (mouseEnteredX == mouseReleasedX && mouseReleasedY == mouseEnteredY) {
+             
+        }
+        controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
+        ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         setView.add(exPanel);
+        //ExPanel exPanel = new ExPanel(newImg);
         mainFrame.repaint();
     }
     @Override

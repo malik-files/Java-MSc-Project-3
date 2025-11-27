@@ -22,7 +22,7 @@ public class ExPanel extends JPanel {
         //System.out.println(img.getHeight());
         //System.out.println(img.getWidth());
 
-        g.drawImage(img, 0, 0, img.getWidth(), img.getHeight(), null);
+        g.drawImage(img, 0, 0, 800,800, null);
     }
     
 }
