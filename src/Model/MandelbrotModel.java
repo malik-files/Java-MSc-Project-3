@@ -108,6 +108,31 @@ public class MandelbrotModel {
         
     }
 
+    public void pan(double shiftX, double shiftY) {
+        
+       double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
+       System.out.println("Absolute value x: " + absoluteValueX);
+       double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
+
+       
+       //this.initialMaxReal = this.initialMinReal  +(mouseReleasedFromTopX*absoluteValueX);
+       
+       this.initialMinReal  += (shiftX*absoluteValueX);
+       //this.initialMaxReal  -= shiftX;
+       System.out.println("INITIAL Max REAL: " + initialMaxReal);
+       System.out.println("INITIAL MIN REAL: " + initialMinReal);
+       
+       //this.initialMaxImaginary = this.initialMinImaginary + (mouseReleasedFromTopY*absoluteValueY);
+       
+       //this.initialMinImaginary += shiftY;
+       //this.initialMaxImaginary -= shiftY;
+       System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
+       System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
+        
+    }
+
+
+
     /**
      * Could help for pan!
      *     public void zoom(double mouseEnteredFromLeftX, double mouseEnteredfromLeftY, double mouseReleasedFromTopX, double mouseReleasedFromTopY) {

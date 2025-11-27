@@ -20,6 +20,12 @@ public class MandelbrotController {
         model.zoom(mouseEnteredFromLeftX, mouseEnteredfromLeftY, mouseReleasedFromTopX, mouseReleasedFromTopY);
     }
 
+    public void pan(double[] value) {
+
+        model.pan(value[0], value[1]);
+
+
+    }
 
     
 }

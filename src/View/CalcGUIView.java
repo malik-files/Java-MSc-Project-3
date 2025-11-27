@@ -37,13 +37,13 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private static int DEFAULT_FRAME_WIDTH = 800;
     private static int DEFAULT_FRAME_HEIGHT = 800;
 
-    protected static String BUTTON_CLEAR_COMMAND = "C";
+    protected static String ESTIMATE_ZOOM = "Zoom Estimate";
     protected static String BUTTON_ADD_COMMAND = "+";
     protected static String BUTTON_SUBTRACT_COMMAND = "-";
     protected static String BUTTON_MULTIPLY_COMMAND = "*";
     protected static String BUTTON_DIVIDE_COMMAND = "/";
 
-    private JButton clearButton;
+    private JRadioButton zoomEstimateButton;
     private JButton addButton;
     private JButton subtractButton;
     private JButton multiplyButton;
@@ -114,13 +114,13 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
      */
 
     private void addControlElements() {
-        clearButton = new JButton(BUTTON_CLEAR_COMMAND);
+        zoomEstimateButton = new JRadioButton(ESTIMATE_ZOOM);
         addButton = new JButton(BUTTON_ADD_COMMAND);
         subtractButton = new JButton(BUTTON_SUBTRACT_COMMAND);
         multiplyButton = new JButton(BUTTON_MULTIPLY_COMMAND);
         divideButton = new JButton(BUTTON_DIVIDE_COMMAND);
         valueField = new JTextField(10);
-        setControls.add(clearButton);
+        setControls.add(zoomEstimateButton);
         setControls.add(addButton);
         setControls.add(subtractButton);
         setControls.add(multiplyButton);
@@ -129,7 +129,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     }
 
     public void addActionListenerForButtons(ActionListener al) {
-        clearButton.addActionListener(al);
+        zoomEstimateButton.addActionListener(al);
         addButton.addActionListener(al);
         subtractButton.addActionListener(al);
         multiplyButton.addActionListener(al);
@@ -161,6 +161,19 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     // for each button. This shows an alternative in which we use a single listener
     // and check the source of the event to decide what to do
     public void actionPerformed(ActionEvent e) {
+        
+        if (e.getSource() == zoomEstimateButton) {
+            controller.zoomEstimate();
+        } else if (e.getSource() == addButton) {
+            controller.controlAdd(valueField.getText());
+        } else if (e.getSource() == subtractButton) {
+            controller.controlSubtract(valueField.getText());
+        } else if (e.getSource() == multiplyButton) {
+            controller.controlMultiply(valueField.getText());
+        } else if (e.getSource() == divideButton) {
+            controller.controlDivide(valueField.getText());
+        }
+    
 
     }
 
@@ -198,9 +211,12 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         //BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
         setView.removeAll();
         if (mouseEnteredX == mouseReleasedX && mouseReleasedY == mouseEnteredY) {
-             
+            double[] vectorValue = {(double) (mouseEnteredX - 400)/400, (double) (mouseReleasedY - 400)/400};
+            controller.pan(vectorValue);
+
+        } else{
+            controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
         }
-        controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
         ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         setView.add(exPanel);
@@ -217,6 +233,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         
     }
 
+    
 
     
 }
