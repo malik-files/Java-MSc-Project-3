@@ -1,5 +1,7 @@
 package Controller;
 
+import java.awt.image.BufferedImage;
+
 import Model.MandelbrotModel;
 
 
@@ -17,7 +19,14 @@ public class MandelbrotController {
         double mouseEnteredfromLeftY = (double) mouseEnteredY/800.0;
         double mouseReleasedFromTopX = (double) mouseReleasedX/800.0;
         double mouseReleasedFromTopY = (double) mouseReleasedY/800.0;
+
+
+        int zoomArea = Math.abs(mouseReleasedX - mouseEnteredX) * Math.abs(mouseReleasedY - mouseEnteredY);
+        model.calculateMagnifcation(zoomArea);
+     
         model.zoom(mouseEnteredFromLeftX, mouseEnteredfromLeftY, mouseReleasedFromTopX, mouseReleasedFromTopY);
+        
+        
     }
 
     public void pan(double[] value) {
@@ -25,6 +34,12 @@ public class MandelbrotController {
         model.pan(value[0], value[1]);
 
 
+    }
+
+    public ExPanel zoomEstimate(int mouseEnteredX, int mouseEnteredY, int width, int height ) {
+        BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, width, height);
+        ExPanel exPanel = new ExPanel(newImg);
+        return exPanel;
     }
 
     

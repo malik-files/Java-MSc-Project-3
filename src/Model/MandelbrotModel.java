@@ -16,6 +16,7 @@ public class MandelbrotModel {
     private int yResolution = 800;
     private int xResolution = 800;
     private int max_iteration = 50;
+    private double magnification;
 
     private double initialMinReal = -2.0;
     private double initialMaxReal = 0.7;
@@ -95,6 +96,7 @@ public class MandelbrotModel {
        System.out.println("Absolute value x: " + absoluteValueX);
        double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
 
+
        
        this.initialMaxReal = this.initialMinReal  +(mouseReleasedFromTopX*absoluteValueX);
        System.out.println("INITIAL Max REAL: " + initialMaxReal);
@@ -129,6 +131,15 @@ public class MandelbrotModel {
        System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
        System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
         
+    }
+
+
+    public void calculateMagnifcation(int zoomArea) {
+        magnification = (double) zoomArea / (double) (xResolution * yResolution);
+    }
+
+    public double getMagnification(){
+        return magnification*100;
     }
 
 

@@ -9,6 +9,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.LayoutManager;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
@@ -51,6 +52,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private JTextField valueField;
     private Graphics mandelbrotSetViewing;
     private BufferedImage[] images;
+    private JLabel zoomLabel;
 
     private int mouseEnteredX;
     private int mouseEnteredY;
@@ -71,8 +73,13 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         mainFrame.setVisible(true); // display frame
 
         setView = new JPanel();
+
+        LayoutManager overlay = new OverlayLayout(setView);
+        setView.setLayout(overlay);
         setView.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         setControls = new JPanel();
+
+        
 
 
         // add grid to side of frame
@@ -105,7 +112,10 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
         ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+        zoomLabel = new JLabel("Zoom Estimation");
+        setView.add(zoomLabel);
         setView.add(exPanel);
+
         
     }
 
@@ -163,7 +173,9 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     public void actionPerformed(ActionEvent e) {
         
         if (e.getSource() == zoomEstimateButton) {
-            controller.zoomEstimate();
+            //ExPanel newIMAGE = controller.zoomEstimate(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
+            //newIMAGE.setPreferredSize(new Dimension(350,350));
+
         } else if (e.getSource() == addButton) {
             controller.controlAdd(valueField.getText());
         } else if (e.getSource() == subtractButton) {
@@ -208,6 +220,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         System.out.println("Mouse released: " + e.getX() + " " + e.getY());
         DrawSquare drawSquare = new DrawSquare(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
         
+        
         //BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
         setView.removeAll();
         if (mouseEnteredX == mouseReleasedX && mouseReleasedY == mouseEnteredY) {
@@ -219,9 +232,14 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         }
         ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+        zoomLabel.setText("zoom estimation: " + model.getMagnification());
+        System.out.print(model.getMagnification());
         setView.add(exPanel);
+        setView.add(zoomLabel);
         //ExPanel exPanel = new ExPanel(newImg);
         mainFrame.repaint();
+
+        
     }
     @Override
     public void mouseEntered(MouseEvent e) {
