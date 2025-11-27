@@ -13,8 +13,8 @@ public class MandelbrotModel {
 
     private MandelbrotCalculator calculator = new MandelbrotCalculator();
 
-    private int yResolution = 600;
-    private int xResolution = 600;
+    private int yResolution = 800;
+    private int xResolution = 800;
     private int max_iteration = 50;
 
     private double initialMinReal = -2.0;

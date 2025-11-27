@@ -1,6 +1,9 @@
 package View;
 
-
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseMotionListener;
+import java.awt.image.BufferedImage;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -8,20 +11,24 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseMotionListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
 import javax.swing.*;
 
+import Controller.DrawSquare;
 import Controller.ExPanel;
 import Controller.MandelbrotController;
 import Model.MandelbrotModel;
 
-public class CalcGUIView implements PropertyChangeListener, ActionListener {
+public class CalcGUIView implements PropertyChangeListener, ActionListener, MouseListener{
 
     private MandelbrotModel model;
     private MandelbrotController controller;
+    
 
     private JFrame mainFrame;
     private JPanel setView;
@@ -43,6 +50,12 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener {
     private JButton divideButton;
     private JTextField valueField;
     private Graphics mandelbrotSetViewing;
+    private BufferedImage[] images;
+
+    private int mouseEnteredX;
+    private int mouseEnteredY;
+    private int mouseReleasedX;
+    private int mouseReleasedY;
 
     public CalcGUIView(MandelbrotModel model, MandelbrotController controller) {
         this.model = model;
@@ -52,6 +65,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener {
         // create frame for view of sheep and control buttons
         mainFrame = new JFrame("Mandelbrot Set Explorer");
         //mainFrame.setLayout(layout);
+        mainFrame.addMouseListener(this);
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT); // set frame size
         mainFrame.setVisible(true); // display frame
@@ -67,12 +81,16 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener {
         // add buttons to right of frame
         mainFrame.getContentPane().add(setControls, BorderLayout.EAST);
 
-        //addControlElements();
+        addControlElements();
         addViewElements(mandelbrotSetViewing);
 
         // Add the GUI as a listener for the GUI buttons and observer of model updates
         addActionListenerForButtons(this);
+        
+       
+
         model.addListener(this);
+
 
         mainFrame.paintAll(mainFrame.getGraphics());
         mainFrame.pack();
@@ -85,7 +103,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener {
         int x = 0; //this is s aplaceholder
         int y = 0; //thuis is a placeholder
 
-        ExPanel exPanel = new ExPanel(model.getImage(), 2, x, y);
+        ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         setView.add(exPanel);
         
@@ -118,6 +136,10 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener {
         divideButton.addActionListener(al);
     }
 
+  
+
+     
+    
     /** Displays new total. Called by model whenever a value updates. */
 
     
@@ -141,4 +163,45 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener {
     public void actionPerformed(ActionEvent e) {
 
     }
+
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        
+    }
+    @Override
+    public void mousePressed(MouseEvent e) {
+        mouseEnteredX = e.getX();
+        mouseEnteredY = e.getY();
+
+        System.out.println("Mouse pressed: " + e.getX() + " " + e.getY());
+        
+    }
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        
+        mouseReleasedX = e.getX();
+        mouseReleasedY = e.getY();
+
+        System.out.println("Mouse released: " + e.getX() + " " + e.getY());
+        DrawSquare drawSquare = new DrawSquare(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
+        BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
+        setView.removeAll();
+        ExPanel exPanel = new ExPanel(newImg);
+        exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+        setView.add(exPanel);
+        mainFrame.repaint();
+    }
+    @Override
+    public void mouseEntered(MouseEvent e) {
+      
+    }
+    @Override
+    public void mouseExited(MouseEvent e) {
+        
+        
+    }
+
+
+    
 }

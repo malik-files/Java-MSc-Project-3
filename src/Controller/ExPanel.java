@@ -11,16 +11,16 @@ public class ExPanel extends JPanel {
     private int x;
     private int y;
 
-    public ExPanel(BufferedImage image, int placeholder, int x, int y ) {
+    public ExPanel(BufferedImage image) {
         img = image;
-        this.x = x;
-        this.y = y;
+        
     }
+
 
     @Override
     public void paint(Graphics g) {
-        System.out.println(img.getHeight());
-        System.out.println(img.getWidth());
+        //System.out.println(img.getHeight());
+        //System.out.println(img.getWidth());
 
         g.drawImage(img, 0, 0, img.getWidth(), img.getHeight(), null);
     }

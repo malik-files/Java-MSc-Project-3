@@ -11,5 +11,10 @@ public class MandelbrotController {
         this.model = model;
     }
 
+    public void zoom() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'zoom'");
+    }
+
     
 }
