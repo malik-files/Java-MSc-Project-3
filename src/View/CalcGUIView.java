@@ -131,6 +131,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
         exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+        
         zoomLabel = new JLabel("Zoom Estimation");
 
         /*
@@ -368,9 +369,13 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         
-        setView.add(zoomLabel);
+        if (model.getMagnification() >= 0.0){
+            setView.add(zoomLabel);
+            zoomLabel.setText("zoom estimation: x" + model.getMagnification());
+        }
+        
         setView.add(exPanel);
-        zoomLabel.setText("zoom estimation: x" + model.getMagnification());
+        
         System.out.println(model.getMagnification());
 
         valueField.setText(model.getMax());
