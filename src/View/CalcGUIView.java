@@ -7,15 +7,10 @@ import java.awt.image.BufferedImage;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.LayoutManager;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.event.MouseMotionListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
@@ -138,9 +133,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
      * This private method will be used to draw the mandelbrot set 
      */
     private void addViewElements(Graphics g) {
-        //mandelbrotSetViewing = new Graphics2D();
-        int x = 0; //this is s aplaceholder
-        int y = 0; //thuis is a placeholder
+
 
         exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
@@ -318,11 +311,6 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         
     }
 
-    private double distanceAwayFromLeftX;
-    private double distanceAwayFromRightX;
-    private double distanceAwayFromRightY;
-    private double distanceAwayFromLeftY;
-    private int[] coordinates;
 
     @Override
     public void mouseReleased(MouseEvent e) {
