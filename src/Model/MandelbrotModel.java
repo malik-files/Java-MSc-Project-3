@@ -20,7 +20,7 @@ public class MandelbrotModel {
     private double magnification = 0;
     private Stack<double[]> stackOfValues = new Stack<>(); 
     private Stack<double[]> redoStack = new Stack<>(); 
-    private BufferedImage lastImg;
+
     
     private double initialMinReal = -2.0;
     private double initialMaxReal = 0.7;

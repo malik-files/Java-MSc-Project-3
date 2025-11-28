@@ -1,15 +1,13 @@
 package Controller;
 
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
 import javax.swing.JPanel;
 
 public class ExPanel extends JPanel {
     private BufferedImage img;
-    private int x;
-    private int y;
+
 
     public ExPanel(BufferedImage image) {
         img = image;
