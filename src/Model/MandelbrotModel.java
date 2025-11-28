@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyEditorSupport;
+import java.util.Stack;
 
 public class MandelbrotModel {
 
@@ -17,6 +18,8 @@ public class MandelbrotModel {
     private int xResolution = 800;
     private int max_iteration = 50;
     private double magnification;
+    private Stack<double[]> stackOfValues; 
+    private Stack<double[]> redoStack; 
 
     private double initialMinReal = -2.0;
     private double initialMaxReal = 0.7;
@@ -39,6 +42,8 @@ public class MandelbrotModel {
 
     /** Broadcast most recent change to all listeners */
     private void update() {
+        ///
+
         
     }
 
@@ -67,7 +72,8 @@ public class MandelbrotModel {
          * The code below was adapted form a stackOverflow post from Jool. Accessible at: https://stackoverflow.com/a/14860629
          * Last accessed: 27/11/2025 
          */
-
+        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared};
+        stackOfValues.push(tempArray);
         calculateMandelbrot(initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, initialMaxIterations, defaultRadiusSquared);
         int width = xResolution;
         int height = yResolution;
@@ -140,6 +146,50 @@ public class MandelbrotModel {
 
     public double getMagnification(){
         return magnification*100;
+    }
+
+    public void resetToPreviousState(){
+        double[] tempArray = stackOfValues.pop();
+        redoStack.push(tempArray);
+        initialMinReal = tempArray[0];
+        initialMaxReal = tempArray[1];
+        initialMinImaginary = tempArray[2];
+        initialMaxImaginary = tempArray[3];
+        initialMaxIterations = (int) tempArray[4];
+        defaultRadiusSquared = tempArray[5];
+
+        update();
+
+    }
+
+    public void resetState(){
+        
+        this.max_iteration = 50;
+        this.magnification = 0;
+        this.stackOfValues.clear();
+        this.initialMinReal = -2.0;
+        this.initialMaxReal = 0.7;
+        this.initialMinImaginary = -1.25;
+        this.initialMaxImaginary = 1.25;
+        this.initialMaxIterations = 50;
+        this.defaultRadiusSquared = 4.0;
+
+        update();
+
+    }
+
+    public void redo(){
+
+        double[] tempArray = redoStack.pop();
+        initialMinReal = tempArray[0];
+        initialMaxReal = tempArray[1];
+        initialMinImaginary = tempArray[2];
+        initialMaxImaginary = tempArray[3];
+        initialMaxIterations = (int) tempArray[4];
+        defaultRadiusSquared = tempArray[5];
+
+        update();
+
     }
 
 

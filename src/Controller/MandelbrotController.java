@@ -42,5 +42,14 @@ public class MandelbrotController {
         return exPanel;
     }
 
+    public void resetPreviousState() {
+        model.resetToPreviousState();
+       
+    }
+
+    public void resetState() {
+        model.resetState();
+    }
+
     
 }

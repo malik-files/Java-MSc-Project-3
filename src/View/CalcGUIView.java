@@ -39,20 +39,21 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private static int DEFAULT_FRAME_HEIGHT = 800;
 
     protected static String ESTIMATE_ZOOM = "Zoom Estimate";
-    protected static String BUTTON_ADD_COMMAND = "+";
-    protected static String BUTTON_SUBTRACT_COMMAND = "-";
+    protected static String BUTTON_UNDO = "Undo";
+    protected static String BUTTON_RESET = "Reset";
     protected static String BUTTON_MULTIPLY_COMMAND = "*";
     protected static String BUTTON_DIVIDE_COMMAND = "/";
 
     private JRadioButton zoomEstimateButton;
-    private JButton addButton;
-    private JButton subtractButton;
+    private JButton undoButton;
+    private JButton resetButton;
     private JButton multiplyButton;
     private JButton divideButton;
     private JTextField valueField;
     private Graphics mandelbrotSetViewing;
     private BufferedImage[] images;
     private JLabel zoomLabel;
+    private ExPanel exPanel;
 
     private int mouseEnteredX;
     private int mouseEnteredY;
@@ -73,6 +74,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         mainFrame.setVisible(true); // display frame
 
         setView = new JPanel();
+
 
         LayoutManager overlay = new OverlayLayout(setView);
         setView.setLayout(overlay);
@@ -110,7 +112,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         int x = 0; //this is s aplaceholder
         int y = 0; //thuis is a placeholder
 
-        ExPanel exPanel = new ExPanel(model.getImage());
+        exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         zoomLabel = new JLabel("Zoom Estimation");
         setView.add(zoomLabel);
@@ -125,14 +127,14 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
     private void addControlElements() {
         zoomEstimateButton = new JRadioButton(ESTIMATE_ZOOM);
-        addButton = new JButton(BUTTON_ADD_COMMAND);
-        subtractButton = new JButton(BUTTON_SUBTRACT_COMMAND);
+        undoButton = new JButton(BUTTON_UNDO);
+        resetButton = new JButton(BUTTON_RESET);
         multiplyButton = new JButton(BUTTON_MULTIPLY_COMMAND);
         divideButton = new JButton(BUTTON_DIVIDE_COMMAND);
         valueField = new JTextField(10);
         setControls.add(zoomEstimateButton);
-        setControls.add(addButton);
-        setControls.add(subtractButton);
+        setControls.add(undoButton);
+        setControls.add(resetButton);
         setControls.add(multiplyButton);
         setControls.add(divideButton);
         setControls.add(valueField);
@@ -140,8 +142,8 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
     public void addActionListenerForButtons(ActionListener al) {
         zoomEstimateButton.addActionListener(al);
-        addButton.addActionListener(al);
-        subtractButton.addActionListener(al);
+        undoButton.addActionListener(al);
+        resetButton.addActionListener(al);
         multiplyButton.addActionListener(al);
         divideButton.addActionListener(al);
     }
@@ -156,15 +158,17 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     public void propertyChange(PropertyChangeEvent event) {
         // event has the new value written into it
         double newTotal = (double) event.getNewValue();
-        /** 
+        
         SwingUtilities.invokeLater(
                 new Runnable() {
                     public void run() {
-                        AbstractButton totalField;
-                        totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
+                        exPanel = new ExPanel(model.getImage());
+                        exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+                        //might need to readd expanel to setView
+                        //totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
                         mainFrame.repaint();
                     }
-                }); */
+                }); 
     }
 
     // Could have instantiated separate ActionListeners (in anonymous inner classes)
@@ -176,10 +180,10 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
             //ExPanel newIMAGE = controller.zoomEstimate(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
             //newIMAGE.setPreferredSize(new Dimension(350,350));
 
-        } else if (e.getSource() == addButton) {
-            controller.controlAdd(valueField.getText());
-        } else if (e.getSource() == subtractButton) {
-            controller.controlSubtract(valueField.getText());
+        } else if (e.getSource() == undoButton) {
+            controller.resetPreviousState();
+        } else if (e.getSource() == resetButton) {
+            controller.resetState();
         } else if (e.getSource() == multiplyButton) {
             controller.controlMultiply(valueField.getText());
         } else if (e.getSource() == divideButton) {
