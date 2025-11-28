@@ -50,14 +50,14 @@ public class MandelbrotModel {
     }
 
     private void saveCurrentState() {
-        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared};
+        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration};
         
         stackOfValues.push(tempArray);
 
     }
 
     private double[] returnCurrentState() {
-        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared};
+        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration};
         
         return tempArray;
 
@@ -86,7 +86,8 @@ public class MandelbrotModel {
          * Last accessed: 27/11/2025 
          */
         
-        calculateMandelbrot(initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, initialMaxIterations, defaultRadiusSquared);
+        System.out.println(max_iteration);
+        calculateMandelbrot(initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, max_iteration, defaultRadiusSquared);
         int width = xResolution;
         int height = yResolution;
 
@@ -115,9 +116,6 @@ public class MandelbrotModel {
         double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
         System.out.println("Absolute value x: " + absoluteValueX);
         double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
-
-
-        
         this.initialMaxReal = this.initialMinReal  +(mouseReleasedFromTopX*absoluteValueX);
         System.out.println("INITIAL Max REAL: " + initialMaxReal);
         this.initialMinReal  += (mouseEnteredFromLeftX*absoluteValueX);
@@ -128,6 +126,7 @@ public class MandelbrotModel {
         this.initialMinImaginary += (mouseEnteredfromLeftY*absoluteValueY);
         System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
         
+        update();
     }
 
     public void pan(double shiftX, double shiftY) {
@@ -151,6 +150,7 @@ public class MandelbrotModel {
         System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
         System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
         
+        update();
     }
 
 
@@ -177,6 +177,7 @@ public class MandelbrotModel {
             initialMaxImaginary = tempArray[3];
             initialMaxIterations = (int) tempArray[4];
             defaultRadiusSquared = tempArray[5];
+            max_iteration = (int) tempArray[6];
 
             
             update(); 
@@ -211,9 +212,21 @@ public class MandelbrotModel {
         initialMaxImaginary = tempArray[3];
         initialMaxIterations = (int) tempArray[4];
         defaultRadiusSquared = tempArray[5];
+        max_iteration = (int) tempArray[6];
 
         update();
 
+    }
+
+    public void setMax(String text) {
+        saveCurrentState();
+        max_iteration = Integer.parseInt(text);
+
+        update();
+    }
+
+    public String getMax() {
+        return String.valueOf(max_iteration);
     }
 
 

@@ -42,17 +42,18 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     protected static String BUTTON_UNDO = "Undo";
     protected static String BUTTON_RESET = "Reset";
     protected static String BUTTON_REDO = "Redo";
-    protected static String BUTTON_DIVIDE_COMMAND = "/";
+    protected static String BUTTON_ALTER = "ALTER";
 
     private JRadioButton zoomEstimateButton;
     private JButton undoButton;
     private JButton resetButton;
     private JButton redoButton;
-    private JButton divideButton;
+    private JButton alterButton;
     private JTextField valueField;
     private Graphics mandelbrotSetViewing;
     private BufferedImage[] images;
     private JLabel zoomLabel;
+    private JLabel maxIteration;
     private ExPanel exPanel;
 
     private int mouseEnteredX;
@@ -88,7 +89,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         mainFrame.getContentPane().add(setView, BorderLayout.CENTER);
 
         // add buttons to right of frame
-        mainFrame.getContentPane().add(setControls, BorderLayout.EAST);
+        mainFrame.getContentPane().add(setControls, BorderLayout.NORTH);
 
         addControlElements();
         addViewElements(mandelbrotSetViewing);
@@ -130,14 +131,17 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         undoButton = new JButton(BUTTON_UNDO);
         resetButton = new JButton(BUTTON_RESET);
         redoButton = new JButton(BUTTON_REDO);
-        divideButton = new JButton(BUTTON_DIVIDE_COMMAND);
+        alterButton = new JButton(BUTTON_ALTER);
+        maxIteration = new JLabel("Max Iterations");
         valueField = new JTextField(10);
+        
         setControls.add(zoomEstimateButton);
         setControls.add(undoButton);
         setControls.add(resetButton);
         setControls.add(redoButton);
-        setControls.add(divideButton);
+        setControls.add(maxIteration);
         setControls.add(valueField);
+        setControls.add(alterButton);
     }
 
     public void addActionListenerForButtons(ActionListener al) {
@@ -145,7 +149,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         undoButton.addActionListener(al);
         resetButton.addActionListener(al);
         redoButton.addActionListener(al);
-        divideButton.addActionListener(al);
+        alterButton.addActionListener(al);
     }
 
   
@@ -157,19 +161,37 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     
     public void propertyChange(PropertyChangeEvent event) {
         // event has the new value written into it
-        //double newTotal = (double) event.getNewValue();
+        
         
         SwingUtilities.invokeLater(
+
+                        
                 new Runnable() {
                     public void run() {
                         setView.removeAll();
                         System.out.println("we're in property change");
                         ExPanel exPanel = new ExPanel(model.getImage());
                         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+                        setView.add(zoomLabel);
                         setView.add(exPanel);
+                        zoomLabel.setText("zoom estimation: " + model.getMagnification());
+                        System.out.println(model.getMagnification());
+
+                        valueField.setText(model.getMax());
                         //might need to readd expanel to setView
                         //totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
-                        mainFrame.repaint();
+
+                        /*
+                        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019. 
+                        Available: https://stackoverflow.com/q/54184898 Last Accessed: 28/11/2025.
+                        */
+                        ///////start of adapted code///////
+                        setView.revalidate(); //this revalidates the content hierarchy up to the nearest root. source: https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#revalidate-- Lact accessed: 12/11/2025
+                        setView.repaint();
+                        setControls.revalidate();
+                        setControls.repaint();
+                        ///////end of adapted code///////
+                        
                     }
                 }); 
     }
@@ -189,9 +211,9 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
             controller.resetState();
         } else if (e.getSource() == redoButton) {
             controller.redo();
-        } /*else if (e.getSource() == divideButton) {
-            controller.controlDivide(valueField.getText());
-        } */
+        } else if (e.getSource() == alterButton) {
+            controller.changeMax(valueField.getText());
+        } 
     
 
     }
@@ -237,6 +259,8 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         } else{
             controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
         }
+
+        /* 
         ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         zoomLabel.setText("zoom estimation: " + model.getMagnification());
@@ -245,6 +269,8 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         setView.add(zoomLabel);
         //ExPanel exPanel = new ExPanel(newImg);
         mainFrame.repaint();
+
+        */
 
         
     }

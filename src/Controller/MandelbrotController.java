@@ -55,5 +55,9 @@ public class MandelbrotController {
         model.redo();
     }
 
+    public void changeMax(String text) {
+        model.setMax(text);
+    }
+
     
 }
