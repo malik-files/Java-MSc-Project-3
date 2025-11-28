@@ -17,7 +17,7 @@ public class MandelbrotModel {
     private int yResolution = 800;
     private int xResolution = 800;
     private int max_iteration = 50;
-    private double magnification;
+    private double magnification = 0;
     private Stack<double[]> stackOfValues = new Stack<>(); 
     private Stack<double[]> redoStack = new Stack<>(); 
     private BufferedImage lastImg;
@@ -155,7 +155,13 @@ public class MandelbrotModel {
 
 
     public void calculateMagnifcation(int zoomArea) {
-        magnification = (double) zoomArea / (double) (xResolution * yResolution);
+        if (magnification == (double) 0){
+            magnification = ((double) zoomArea / (double) (xResolution * yResolution));
+
+        } else{
+            magnification = ((double) zoomArea / (double) (xResolution * yResolution)) * magnification;
+        }
+        
     }
 
     public double getMagnification(){

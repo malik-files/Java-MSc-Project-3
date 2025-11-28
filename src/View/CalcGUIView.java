@@ -5,6 +5,7 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.awt.image.BufferedImage;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
@@ -34,6 +35,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private JFrame mainFrame;
     private JPanel setView;
     private JPanel setControls;
+    private JPanel setEntries;
 
     private static int DEFAULT_FRAME_WIDTH = 800;
     private static int DEFAULT_FRAME_HEIGHT = 800;
@@ -54,6 +56,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private BufferedImage[] images;
     private JLabel zoomLabel;
     private JLabel maxIteration;
+    
     private ExPanel exPanel;
 
     private int mouseEnteredX;
@@ -75,6 +78,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         mainFrame.setVisible(true); // display frame
 
         setView = new JPanel();
+        setEntries = new JPanel();
 
 
         LayoutManager overlay = new OverlayLayout(setView);
@@ -88,11 +92,18 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         // add grid to side of frame
         mainFrame.getContentPane().add(setView, BorderLayout.CENTER);
 
-        // add buttons to right of frame
+        // add buttons to top of frame
         mainFrame.getContentPane().add(setControls, BorderLayout.NORTH);
+        
+        //add entry value boxes
+        mainFrame.getContentPane().add(setEntries, BorderLayout.SOUTH);
+        
+
 
         addControlElements();
         addViewElements(mandelbrotSetViewing);
+        addEntryElements();
+
 
         // Add the GUI as a listener for the GUI buttons and observer of model updates
         addActionListenerForButtons(this);
@@ -116,6 +127,18 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         zoomLabel = new JLabel("Zoom Estimation");
+
+        /*
+        This section of code was adapted from a stackoverflow post from VGR on "How to make a bprder fit a jlabel" on 03/10/2016. 
+        Available: https://stackoverflow.com/a/39832727
+        Last accesed online on 28/11/2025
+        */
+        ////start of adapted code//////////
+        zoomLabel.setBackground(Color.GRAY);
+        zoomLabel.setForeground(Color.YELLOW);
+        zoomLabel.setBorder(BorderFactory.createLineBorder(Color.GRAY,1));
+        ///////////end of adapted/////////
+        zoomLabel.setOpaque(true);
         setView.add(zoomLabel);
         setView.add(exPanel);
 
@@ -134,6 +157,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         alterButton = new JButton(BUTTON_ALTER);
         maxIteration = new JLabel("Max Iterations");
         valueField = new JTextField(10);
+        valueField.setText(model.getMax());
         
         setControls.add(zoomEstimateButton);
         setControls.add(undoButton);
@@ -142,6 +166,11 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         setControls.add(maxIteration);
         setControls.add(valueField);
         setControls.add(alterButton);
+    }
+
+
+    private void addEntryElements() {
+
     }
 
     public void addActionListenerForButtons(ActionListener al) {
@@ -174,7 +203,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
                         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
                         setView.add(zoomLabel);
                         setView.add(exPanel);
-                        zoomLabel.setText("zoom estimation: " + model.getMagnification());
+                        zoomLabel.setText("zoom estimation: " + model.getMagnification() + "%");
                         System.out.println(model.getMagnification());
 
                         valueField.setText(model.getMax());
