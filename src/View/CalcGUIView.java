@@ -257,7 +257,9 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        
+        System.out.println("MOUSE IS CLICKED //////////////");
+        double[] vectorValue = {(double) (e.getX() - 400)/400, (double) (e.getY() - 400)/400};
+        controller.pan(vectorValue);
     }
     @Override
     public void mousePressed(MouseEvent e) {
@@ -288,13 +290,9 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         
         //BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
         //setView.removeAll();
-        if (mouseEnteredX == mouseReleasedX && mouseReleasedY == mouseEnteredY) {
-            double[] vectorValue = {(double) (mouseEnteredX - 400)/400, (double) (mouseReleasedY - 400)/400};
-            controller.pan(vectorValue);
-
-        } else{
-            controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
-        }
+        
+        controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
+        
 
         /* 
         ExPanel exPanel = new ExPanel(model.getImage());
