@@ -29,6 +29,8 @@ public class MandelbrotModel {
     private int initialMaxIterations = 50;
     private double defaultRadiusSquared = 4.0;
 
+    private int colour = Color.BLACK.getRGB();
+
     /**
      * This is the public constructor
      */
@@ -50,14 +52,14 @@ public class MandelbrotModel {
     }
 
     private void saveCurrentState() {
-        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration};
+        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration, (double) colour};
         
         stackOfValues.push(tempArray);
 
     }
 
     private double[] returnCurrentState() {
-        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration};
+        double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration, (double) colour};
         
         return tempArray;
 
@@ -95,20 +97,50 @@ public class MandelbrotModel {
 
         //////////start of adapted code/////////
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-
-        for (int row = 0; row < height; row++) {
-            for (int column = 0; column < width; column++){
-                if (mandelbrotData[row][column] >= max_iteration){ 
-                    img.setRGB(column, row, Color.BLACK.getRGB());
-                } else{
-                    img.setRGB(column, row, Color.WHITE.getRGB());
+        System.out.println("The rbg in black is : " + Color.BLACK.getRGB());
+        System.out.println("The rbg in WHITE is : " + Color.WHITE.getRGB());
+        
+        if (colour == Color.BLACK.getRGB()) {
+            for (int row = 0; row < height; row++) {
+                for (int column = 0; column < width; column++){
+                    if (mandelbrotData[row][column] >= max_iteration){ 
+                        img.setRGB(column, row, Color.BLACK.getRGB());
+                    } else{
+                        img.setRGB(column, row, Color.WHITE.getRGB());
                     }
                 }     
+            }
+
+        } else{
+            for (int row = 0; row < height; row++) {
+                for (int column = 0; column < width; column++){
+                    
+                    img.setRGB(column, row, colour*(mandelbrotData[row][column]/max_iteration));
+                    
+                }     
+            }
+
         }
+        
         //////////end of adapted code//////////////
         return img;
     }
     
+    public void setColor(String color) {
+        saveCurrentState();
+        if (color.equals("red")) {
+            colour = Color.RED.getRGB();
+            System.out.println("rED VALUE" + colour);
+        } else if (color.equals("blue")) {
+            colour = Color.BLUE.getRGB();
+            System.out.println("bLUE VALUE: " +colour);
+        } else {
+            colour = Color.BLACK.getRGB();
+        }
+
+        update();
+    }
+
 
     public void zoom(double mouseEnteredFromLeftX, double mouseEnteredfromLeftY, double mouseReleasedFromTopX, double mouseReleasedFromTopY) {
         
@@ -150,22 +182,23 @@ public class MandelbrotModel {
         System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
         System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
         
+        
         update();
     }
 
 
     public void calculateMagnifcation(int zoomArea) {
         if (magnification == (double) 0){
-            magnification = ((double) zoomArea / (double) (xResolution * yResolution));
+            magnification = ( (double) (xResolution * yResolution) / (double) zoomArea );
 
         } else{
-            magnification = ((double) zoomArea / (double) (xResolution * yResolution)) * magnification;
+            magnification = ((double) (xResolution * yResolution)/ (double) zoomArea ) * magnification;
         }
         
     }
 
     public double getMagnification(){
-        return magnification*100;
+        return Math.round(magnification);
     }
 
     public void resetToPreviousState(){
@@ -184,6 +217,7 @@ public class MandelbrotModel {
             initialMaxIterations = (int) tempArray[4];
             defaultRadiusSquared = tempArray[5];
             max_iteration = (int) tempArray[6];
+            colour = (int) tempArray[7];
 
             
             update(); 
@@ -202,6 +236,12 @@ public class MandelbrotModel {
         this.initialMaxImaginary = 1.25;
         this.initialMaxIterations = 50;
         this.defaultRadiusSquared = 4.0;
+        this.colour = Color.BLACK.getRGB();
+
+
+        //we've reset so all stacks ned to be emptied
+        redoStack.clear();
+        stackOfValues.clear();
 
         update();
 
@@ -219,6 +259,7 @@ public class MandelbrotModel {
         initialMaxIterations = (int) tempArray[4];
         defaultRadiusSquared = tempArray[5];
         max_iteration = (int) tempArray[6];
+        colour = (int) tempArray[7];
 
         update();
 

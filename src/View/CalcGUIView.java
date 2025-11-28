@@ -47,6 +47,9 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     protected static String BUTTON_ALTER = "ALTER";
 
     private JRadioButton zoomEstimateButton;
+    private JButton blueButton;
+    private JButton redButton;
+    private JButton blackButton;
     private JButton undoButton;
     private JButton resetButton;
     private JButton redoButton;
@@ -158,8 +161,14 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         maxIteration = new JLabel("Max Iterations");
         valueField = new JTextField(10);
         valueField.setText(model.getMax());
+        blueButton = new JButton("Blue");
+        redButton = new JButton("Red");
+        blackButton = new JButton("Black");
         
-        setControls.add(zoomEstimateButton);
+        //setControls.add(zoomEstimateButton);
+        setControls.add(blueButton);
+        setControls.add(redButton);
+        setControls.add(blackButton);
         setControls.add(undoButton);
         setControls.add(resetButton);
         setControls.add(redoButton);
@@ -179,7 +188,11 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         resetButton.addActionListener(al);
         redoButton.addActionListener(al);
         alterButton.addActionListener(al);
+        blueButton.addActionListener(al);
+        redButton.addActionListener(al);
+        blackButton.addActionListener(al);
     }
+       
 
   
 
@@ -203,7 +216,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
                         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
                         setView.add(zoomLabel);
                         setView.add(exPanel);
-                        zoomLabel.setText("zoom estimation: " + model.getMagnification() + "%");
+                        zoomLabel.setText("zoom estimation: x" + model.getMagnification());
                         System.out.println(model.getMagnification());
 
                         valueField.setText(model.getMax());
@@ -230,10 +243,16 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     // and check the source of the event to decide what to do
     public void actionPerformed(ActionEvent e) {
         
-        if (e.getSource() == zoomEstimateButton) {
+        if (e.getSource() == blueButton) {
+            System.out.println("blue selected");
+            controller.setColor("blue");
             //ExPanel newIMAGE = controller.zoomEstimate(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
             //newIMAGE.setPreferredSize(new Dimension(350,350));
 
+        } else if (e.getSource() == redButton) {
+            controller.setColor("red");
+        } else if (e.getSource() == blackButton) {
+            controller.setColor("black");
         } else if (e.getSource() == undoButton) {
             controller.resetPreviousState();
         } else if (e.getSource() == resetButton) {

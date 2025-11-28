@@ -59,5 +59,9 @@ public class MandelbrotController {
         model.setMax(text);
     }
 
+    public void setColor(String colour) {
+        model.setColor(colour);
+    }
+
     
 }
