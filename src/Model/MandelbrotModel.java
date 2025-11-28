@@ -148,6 +148,8 @@ public class MandelbrotModel {
         double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
         System.out.println("Absolute value x: " + absoluteValueX);
         double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
+
+        
         this.initialMaxReal = this.initialMinReal  +(mouseReleasedFromTopX*absoluteValueX);
         System.out.println("INITIAL Max REAL: " + initialMaxReal);
         this.initialMinReal  += (mouseEnteredFromLeftX*absoluteValueX);

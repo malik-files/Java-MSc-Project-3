@@ -26,7 +26,7 @@ import Controller.ExPanel;
 import Controller.MandelbrotController;
 import Model.MandelbrotModel;
 
-public class CalcGUIView implements PropertyChangeListener, ActionListener, MouseListener{
+public class CalcGUIView implements PropertyChangeListener, ActionListener, MouseListener, MouseMotionListener{
 
     private MandelbrotModel model;
     private MandelbrotController controller;
@@ -61,6 +61,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private JLabel maxIteration;
     
     private ExPanel exPanel;
+    private DrawSquare drawSquare;
 
     private int mouseEnteredX;
     private int mouseEnteredY;
@@ -76,6 +77,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         mainFrame = new JFrame("Mandelbrot Set Explorer");
         //mainFrame.setLayout(layout);
         mainFrame.addMouseListener(this);
+        mainFrame.addMouseMotionListener(this);
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setSize(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT); // set frame size
         mainFrame.setVisible(true); // display frame
@@ -206,34 +208,9 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         
         
         SwingUtilities.invokeLater(
-
-                        
                 new Runnable() {
                     public void run() {
-                        setView.removeAll();
-                        System.out.println("we're in property change");
-                        ExPanel exPanel = new ExPanel(model.getImage());
-                        exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
-                        setView.add(zoomLabel);
-                        setView.add(exPanel);
-                        zoomLabel.setText("zoom estimation: x" + model.getMagnification());
-                        System.out.println(model.getMagnification());
-
-                        valueField.setText(model.getMax());
-                        //might need to readd expanel to setView
-                        //totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
-
-                        /*
-                        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019. 
-                        Available: https://stackoverflow.com/q/54184898 Last Accessed: 28/11/2025.
-                        */
-                        ///////start of adapted code///////
-                        setView.revalidate(); //this revalidates the content hierarchy up to the nearest root. source: https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#revalidate-- Lact accessed: 12/11/2025
-                        setView.repaint();
-                        setControls.revalidate();
-                        setControls.repaint();
-                        ///////end of adapted code///////
-                        
+                        drawScene();
                     }
                 }); 
     }
@@ -260,7 +237,17 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         } else if (e.getSource() == redoButton) {
             controller.redo();
         } else if (e.getSource() == alterButton) {
-            controller.changeMax(valueField.getText());
+            try {
+                Integer.parseInt(valueField.getText());
+                controller.changeMax(valueField.getText());
+            } catch (Exception v){
+                //catches an exception if an unexceptable value is entered for Max Iterations and returns a message boc to let the user know thsi
+                valueField.setText(model.getMax());
+                setControls.revalidate();
+                setControls.repaint();
+                JOptionPane.showMessageDialog(mainFrame, "Please enter an integer", "Max Iteration Warning", JOptionPane.WARNING_MESSAGE);
+            } 
+            
         } 
     
 
@@ -295,11 +282,11 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
 
         System.out.println("Mouse released: " + e.getX() + " " + e.getY());
-        DrawSquare drawSquare = new DrawSquare(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
+        
         
         
         //BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
-        setView.removeAll();
+        //setView.removeAll();
         if (mouseEnteredX == mouseReleasedX && mouseReleasedY == mouseEnteredY) {
             double[] vectorValue = {(double) (mouseEnteredX - 400)/400, (double) (mouseReleasedY - 400)/400};
             controller.pan(vectorValue);
@@ -331,8 +318,76 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         
         
     }
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        int mouseDraggedX = e.getX();
+        int mouseDraggedY = e.getY();
 
+        drawSquare = new DrawSquare(mouseEnteredX, mouseEnteredX, mouseDraggedX, mouseDraggedY);
+        
+        drawSquareInScene();
+
+    }
+
+    @Override
+    public void mouseMoved(MouseEvent e) {
+        
+    }
+
+    private void drawSquareInScene() {
+
+        setView.removeAll();
+        System.out.println("we're in property change");
+        ExPanel exPanel = new ExPanel(model.getImage());
+        exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+        setView.add(drawSquare);
+        setView.add(zoomLabel);
+        setView.add(exPanel);
+        zoomLabel.setText("zoom estimation: x" + model.getMagnification());
+        System.out.println(model.getMagnification());
+
+        valueField.setText(model.getMax());
+        //might need to readd expanel to setView
+        //totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
+
+        /*
+        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019. 
+        Available: https://stackoverflow.com/q/54184898 Last Accessed: 28/11/2025.
+        */
+        ///////start of adapted code///////
+        setView.revalidate(); //this revalidates the content hierarchy up to the nearest root. source: https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#revalidate-- Lact accessed: 12/11/2025
+        setView.repaint();
+
+        
+    }
     
+    public void drawScene() {
 
+        setView.removeAll();
+        System.out.println("we're in property change");
+        ExPanel exPanel = new ExPanel(model.getImage());
+        exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+        
+        setView.add(zoomLabel);
+        setView.add(exPanel);
+        zoomLabel.setText("zoom estimation: x" + model.getMagnification());
+        System.out.println(model.getMagnification());
+
+        valueField.setText(model.getMax());
+        //might need to readd expanel to setView
+        //totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
+
+        /*
+        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019. 
+        Available: https://stackoverflow.com/q/54184898 Last Accessed: 28/11/2025.
+        */
+        ///////start of adapted code///////
+        setView.revalidate(); //this revalidates the content hierarchy up to the nearest root. source: https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#revalidate-- Lact accessed: 12/11/2025
+        setView.repaint();
+        setControls.revalidate();
+        setControls.repaint();
+        ///////end of adapted code///////
+        /// 
+    }
     
 }
