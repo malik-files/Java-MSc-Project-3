@@ -18,7 +18,10 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.File;
+import java.io.IOException;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import Controller.DrawSquare;
@@ -54,11 +57,21 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private JButton resetButton;
     private JButton redoButton;
     private JButton alterButton;
+    private JButton saveImageButton = new JButton("Export");
+    private JButton enterValuesButton;
     private JTextField valueField;
     private Graphics mandelbrotSetViewing;
     private BufferedImage[] images;
     private JLabel zoomLabel;
     private JLabel maxIteration;
+    private JLabel intMinImaginaryLabel;
+    private JLabel intMaxImaginaryLabel;
+    private JLabel intMinRealLabel;
+    private JLabel intMaxRealLabel;
+    private JTextField intMinImaginaryTextField;
+    private JTextField intMaxImaginaryTextField;
+    private JTextField intMinRealTextField;
+    private JTextField intMaxRealTextField;
     
     private ExPanel exPanel;
     private DrawSquare drawSquare;
@@ -182,7 +195,31 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
 
     private void addEntryElements() {
+        intMinRealLabel = new JLabel("Min Real");
+        intMinRealTextField = new JTextField(10);
+        intMaxRealLabel = new JLabel("Max real");
+        intMaxRealTextField = new JTextField(10);
+        intMinImaginaryLabel = new JLabel("Min Imaginary");
+        intMinImaginaryTextField = new JTextField(10);
+        intMaxImaginaryLabel = new JLabel("Max Imaginary");
+        intMaxImaginaryTextField = new JTextField(10);
 
+        updateTextFields();
+        
+        enterValuesButton = new JButton("Calculate");
+        saveImageButton = new JButton("Export Image");
+        /* 
+        setEntries.add(intMinRealLabel);
+        setEntries.add(intMinRealTextField);
+        setEntries.add(intMaxRealLabel);
+        setEntries.add(intMaxRealTextField);
+        setEntries.add(intMinImaginaryLabel);
+        setEntries.add(intMinImaginaryTextField);
+        setEntries.add(intMaxImaginaryLabel);
+        setEntries.add(intMaxImaginaryTextField);
+        setEntries.add(enterValuesButton);
+        */
+        setEntries.add(saveImageButton);        
     }
 
     public void addActionListenerForButtons(ActionListener al) {
@@ -194,6 +231,8 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         blueButton.addActionListener(al);
         redButton.addActionListener(al);
         blackButton.addActionListener(al);
+        saveImageButton.addActionListener(al);
+        enterValuesButton.addActionListener(al);
     }
        
 
@@ -237,6 +276,15 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
             controller.resetState();
         } else if (e.getSource() == redoButton) {
             controller.redo();
+        } else if (e.getSource() == saveImageButton) {
+            try {
+                //get the image 
+                BufferedImage imageForSaving = model.getImage();
+                File outputFile = new File("savedCS5001-p3Image.png");
+                ImageIO.write(imageForSaving,"png", outputFile);
+            } catch (IOException i) {
+                JOptionPane.showMessageDialog(mainFrame, "There was an issue saving your image and an IOException was thrown.", "Image Saving Issue", JOptionPane.ERROR_MESSAGE);
+            }
         } else if (e.getSource() == alterButton) {
             try {
                 Integer.parseInt(valueField.getText());
@@ -258,7 +306,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     @Override
     public void mouseClicked(MouseEvent e) {
         System.out.println("MOUSE IS CLICKED //////////////");
-        double[] vectorValue = {(double) (e.getX() - 400)/400, (double) (e.getY() - 400)/400};
+        double[] vectorValue = {(double) (mouseEnteredX - 400)/400, (double) (mouseReleasedY - 400)/400};
         controller.pan(vectorValue);
     }
     @Override
@@ -286,25 +334,10 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
 
         System.out.println("Mouse released: " + e.getX() + " " + e.getY());
         
-        
-        
-        //BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, mouseReleasedX - mouseEnteredX, mouseReleasedY - mouseEnteredY );
-        //setView.removeAll();
-        
-        controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
-        
+        if (!(mouseEnteredX == mouseReleasedX && mouseReleasedY == mouseEnteredY)) {
+            controller.zoom(mouseEnteredX, mouseEnteredY, mouseReleasedX, mouseReleasedY);
+        }
 
-        /* 
-        ExPanel exPanel = new ExPanel(model.getImage());
-        exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
-        zoomLabel.setText("zoom estimation: " + model.getMagnification());
-        System.out.println(model.getMagnification());
-        setView.add(exPanel);
-        setView.add(zoomLabel);
-        //ExPanel exPanel = new ExPanel(newImg);
-        mainFrame.repaint();
-
-        */
 
         
     }
@@ -367,16 +400,16 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         
-        if (model.getMagnification() >= 0.0){
-            setView.add(zoomLabel);
-            zoomLabel.setText("zoom estimation: x" + model.getMagnification());
-        }
+        
+        setView.add(zoomLabel);
+        zoomLabel.setText("zoom estimation: x" + model.getMagnification());
+        
         
         setView.add(exPanel);
         
         System.out.println(model.getMagnification());
 
-        valueField.setText(model.getMax());
+        updateTextFields();
         //might need to readd expanel to setView
         //totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
 
@@ -389,8 +422,19 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         setView.repaint();
         setControls.revalidate();
         setControls.repaint();
+        setEntries.revalidate();
+        setEntries.repaint();
         ///////end of adapted code///////
         /// 
+    }
+
+    public void updateTextFields() {
+        valueField.setText(model.getMax());
+        intMaxImaginaryTextField.setText(model.getMaxImaginary());
+        intMinImaginaryTextField.setText(model.getMinImaginary());
+        intMinRealTextField.setText(model.getMinReal());
+        intMaxRealTextField.setText(model.getMaxReal());
+
     }
     
 }
