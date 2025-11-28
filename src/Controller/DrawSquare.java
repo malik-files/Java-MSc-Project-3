@@ -13,12 +13,12 @@ public class DrawSquare extends JPanel {
     private int x;
     private int y;
 
-    public DrawSquare(int mouseEnteredX, int mouseEnteredY, int mouseReleasedX, int mouseReleasedY) {
+    public DrawSquare(int mouseEnteredX, int mouseEnteredY, int movementX, int movementY) {
         
         this.x_1 = mouseEnteredX;
         this.y_1 = mouseEnteredY;
-        this.x = mouseReleasedX;
-        this.y = mouseReleasedY;
+        this.x = movementX;
+        this.y = movementY;
     }
 
 

@@ -14,17 +14,17 @@ public class MandelbrotController {
     }
 
     public void zoom(int mouseEnteredX, int mouseEnteredY, int mouseReleasedX, int mouseReleasedY) {
-        double mouseEnteredFromLeftX = (double) mouseEnteredX/800.0;
-        System.out.println("% from left: " +mouseEnteredFromLeftX);
-        double mouseEnteredfromLeftY = (double) mouseEnteredY/800.0;
-        double mouseReleasedFromTopX = (double) mouseReleasedX/800.0;
-        double mouseReleasedFromTopY = (double) mouseReleasedY/800.0;
+        double x1Frac = (double) mouseEnteredX/800.0;
+        System.out.println("% from left: " + x1Frac);
+        double y1Frac = (double) mouseEnteredY/800.0;
+        double x2Frac = (double) mouseReleasedX/800.0;
+        double y2Frac = (double) mouseReleasedY/800.0;
 
 
         int zoomArea = Math.abs(mouseReleasedX - mouseEnteredX) * Math.abs(mouseReleasedY - mouseEnteredY);
         model.calculateMagnifcation(zoomArea);
      
-        model.zoom(mouseEnteredFromLeftX, mouseEnteredfromLeftY, mouseReleasedFromTopX, mouseReleasedFromTopY);
+        model.zoom(x1Frac, y1Frac, x2Frac, y2Frac);
         
         
     }
