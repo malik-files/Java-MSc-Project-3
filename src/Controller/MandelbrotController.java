@@ -51,5 +51,9 @@ public class MandelbrotController {
         model.resetState();
     }
 
+    public void redo(){
+        model.redo();
+    }
+
     
 }

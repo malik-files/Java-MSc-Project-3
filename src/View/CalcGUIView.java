@@ -41,13 +41,13 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     protected static String ESTIMATE_ZOOM = "Zoom Estimate";
     protected static String BUTTON_UNDO = "Undo";
     protected static String BUTTON_RESET = "Reset";
-    protected static String BUTTON_MULTIPLY_COMMAND = "*";
+    protected static String BUTTON_REDO = "Redo";
     protected static String BUTTON_DIVIDE_COMMAND = "/";
 
     private JRadioButton zoomEstimateButton;
     private JButton undoButton;
     private JButton resetButton;
-    private JButton multiplyButton;
+    private JButton redoButton;
     private JButton divideButton;
     private JTextField valueField;
     private Graphics mandelbrotSetViewing;
@@ -129,13 +129,13 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         zoomEstimateButton = new JRadioButton(ESTIMATE_ZOOM);
         undoButton = new JButton(BUTTON_UNDO);
         resetButton = new JButton(BUTTON_RESET);
-        multiplyButton = new JButton(BUTTON_MULTIPLY_COMMAND);
+        redoButton = new JButton(BUTTON_REDO);
         divideButton = new JButton(BUTTON_DIVIDE_COMMAND);
         valueField = new JTextField(10);
         setControls.add(zoomEstimateButton);
         setControls.add(undoButton);
         setControls.add(resetButton);
-        setControls.add(multiplyButton);
+        setControls.add(redoButton);
         setControls.add(divideButton);
         setControls.add(valueField);
     }
@@ -144,7 +144,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         zoomEstimateButton.addActionListener(al);
         undoButton.addActionListener(al);
         resetButton.addActionListener(al);
-        multiplyButton.addActionListener(al);
+        redoButton.addActionListener(al);
         divideButton.addActionListener(al);
     }
 
@@ -157,13 +157,16 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     
     public void propertyChange(PropertyChangeEvent event) {
         // event has the new value written into it
-        double newTotal = (double) event.getNewValue();
+        //double newTotal = (double) event.getNewValue();
         
         SwingUtilities.invokeLater(
                 new Runnable() {
                     public void run() {
-                        exPanel = new ExPanel(model.getImage());
+                        setView.removeAll();
+                        System.out.println("we're in property change");
+                        ExPanel exPanel = new ExPanel(model.getImage());
                         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
+                        setView.add(exPanel);
                         //might need to readd expanel to setView
                         //totalField.setText("" + newTotal);  // we could have used model.getTotal() instead
                         mainFrame.repaint();
@@ -184,11 +187,11 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
             controller.resetPreviousState();
         } else if (e.getSource() == resetButton) {
             controller.resetState();
-        } else if (e.getSource() == multiplyButton) {
-            controller.controlMultiply(valueField.getText());
-        } else if (e.getSource() == divideButton) {
+        } else if (e.getSource() == redoButton) {
+            controller.redo();
+        } /*else if (e.getSource() == divideButton) {
             controller.controlDivide(valueField.getText());
-        }
+        } */
     
 
     }
@@ -237,7 +240,7 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
         ExPanel exPanel = new ExPanel(model.getImage());
         exPanel.setPreferredSize(new Dimension(DEFAULT_FRAME_WIDTH, DEFAULT_FRAME_HEIGHT));
         zoomLabel.setText("zoom estimation: " + model.getMagnification());
-        System.out.print(model.getMagnification());
+        System.out.println(model.getMagnification());
         setView.add(exPanel);
         setView.add(zoomLabel);
         //ExPanel exPanel = new ExPanel(newImg);
