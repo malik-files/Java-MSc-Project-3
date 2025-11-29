@@ -6,6 +6,10 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyEditorSupport;
 import java.util.Stack;
 
+/**
+ * This class creates a model for the mandelbrot set explorer containing all the information and interacts with the calculator to obtain all the necessary information.
+ */
+
 public class MandelbrotModel {
 
     private PropertyEditorSupport notifier;
@@ -14,10 +18,14 @@ public class MandelbrotModel {
 
     private MandelbrotCalculator calculator = new MandelbrotCalculator();
 
+    //initialised the variables that will be used to calculate the mandelbrot set
     private int yResolution = 800;
     private int xResolution = 800;
     private int max_iteration = 50;
     private double magnification = 0;
+    /**
+     * This is a stack of saved values in the model to be used by undo.
+     */
     private Stack<double[]> stackOfValues = new Stack<>(); 
     private Stack<double[]> redoStack = new Stack<>(); 
 
@@ -32,24 +40,29 @@ public class MandelbrotModel {
     private int colour = Color.BLACK.getRGB();
 
     /**
-     * This is the public constructor
+     * This is the public constructor that take creates a new notifier object .
      */
     public MandelbrotModel() {
         this.notifier = new PropertyEditorSupport(this);
     }
 
-    /** Register a listener so it will be notified of any changes. */
+    /** Register a listener so it will be notified of any changes.
+     * @param listener these are the view(s) for the model
+     */
     public void addListener(PropertyChangeListener listener) {
         notifier.addPropertyChangeListener(listener);
     }
 
-    /** Broadcast most recent change to all listeners */
+    /** Broadcast most recent change to all listeners. */
     private void update() {
-        ///
         notifier.firePropertyChange();
-        //lastImg = getImage();
+        
 
     }
+
+    /**
+     * This saves the state of values in the model and adds it to a stack to be used by undo.
+     */
 
     private void saveCurrentState() {
         double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration, (double) colour, magnification};
@@ -58,6 +71,12 @@ public class MandelbrotModel {
 
     }
 
+    /**
+     * This is a version of saveCurrentState that simply returns the current parameters as a double array for use.
+     * 
+     * @return a double array of parameter values
+     */
+
     private double[] returnCurrentState() {
         double[] tempArray = {initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, (double) initialMaxIterations, defaultRadiusSquared, (double) max_iteration, (double) colour, magnification};
         
@@ -65,35 +84,44 @@ public class MandelbrotModel {
 
     }
 
+
+
     /**
-     * Thhis method returns the needed mandelbrot set data
-     * @return
+     * This retrieves the mandelbrot set data and saves in the model for the passed in values
+     * 
+     * 
+     * @param initialMinReal the lower real bound for the complex constant C (equivalent to lower bound X value in Mandelbrot set)
+     * @param initialMaxReal the upper real bound for the complex constant C (equivalent to upper bound X value in Mandelbrot set)
+     * @param initialMinImaginary the lower imaginary bound for the complex constant C (equivalent to lower bound Y value in Mandelbrot set)
+     * @param initialMaxImaginary the upper imaginary bound for the complex constant C (equivalent to upper bound Y value in Mandelbrot set)
+     * @param initialMaxIterations the maximum number of iterations to iterate the complex formula
+     * @param defaultRadiusSquared the squared of the radius to use when determining whether Z escaped the circle in the complex plain or remained bounded.
+    */
+    private void calculateMandelbrot(double initialMinReal, double initialMaxReal,double initialMinImaginary, double initialMaxImaginary, int initialMaxIterations, double defaultRadiusSquared) {
+        
+        this.mandelbrotData = calculator.calcMandelbrotSet(xResolution, yResolution, initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, initialMaxIterations, defaultRadiusSquared);
+        
+    }
+
+    /**
+     * Uses the mandelbrot set data to generate a (buffered) image.
+     * 
+     * @return the mandelbrot set as a buffered image
      */
 
-    public void calculateMandelbrot() {
-        
-        this.mandelbrotData = calculator.calcMandelbrotSet(xResolution, yResolution, initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, initialMaxIterations, defaultRadiusSquared);
-        
-    }
-
-    public void calculateMandelbrot(double initialMinReal, double initialMaxReal,double initialMinImaginary, double initialMaxImaginary, int initialMaxIterations, double defaultRadiusSquared) {
-        
-        this.mandelbrotData = calculator.calcMandelbrotSet(xResolution, yResolution, initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, initialMaxIterations, defaultRadiusSquared);
-        
-    }
-
     public BufferedImage getImage() {
-                /**
-         * The code below was adapted form a stackOverflow post from Jool. Accessible at: https://stackoverflow.com/a/14860629
-         * Last accessed: 27/11/2025 
-         */
         
-        System.out.println(max_iteration);
+        
+        
         calculateMandelbrot(initialMinReal,initialMaxReal, initialMinImaginary, initialMaxImaginary, max_iteration, defaultRadiusSquared);
         int width = xResolution;
         int height = yResolution;
 
-        System.out.println(mandelbrotData);
+        /**
+         * The code below was adapted from an example from a stackOverflow post from Jool. Accessible at: https://stackoverflow.com/a/14860629
+         * Last accessed: 27/11/2025 
+         */
+
 
         //////////start of adapted code/////////
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
@@ -126,22 +154,35 @@ public class MandelbrotModel {
         return img;
     }
     
+    /**
+     * This sets the colour to be used to render the mandelbrot set image.
+     * 
+     * @param color the colour to render the image in
+     */
     public void setColor(String color) {
-        saveCurrentState();
+        saveCurrentState(); //this is used if one wants to undo to the last colour.
+
         if (color.equals("red")) {
             colour = Color.RED.getRGB();
-            System.out.println("rED VALUE" + colour);
+            
         } else if (color.equals("blue")) {
             colour = Color.BLUE.getRGB();
-            System.out.println("bLUE VALUE: " +colour);
+            
         } else {
             colour = Color.BLACK.getRGB();
         }
 
-        update();
+        update(); //sends an update to the listeners
     }
 
-
+    /**
+     * Changes the real and imaginary boudns for the mandelbrot set based on the size and where the zoom box is drawn in the view.
+     * 
+     * @param x1Frac how far in the x-axis the zoom box starts
+     * @param y1Frac how far in the y-axis the zoom box starts
+     * @param x2Frac how far in the x-axis the zoom box ends
+     * @param y2Frac how far in the x-axis the zoom box ends
+     */
     public void zoom(double x1Frac, double y1Frac, double x2Frac, double y2Frac) {
         System.out.println("We are zooming///////////");
         saveCurrentState();
@@ -160,9 +201,15 @@ public class MandelbrotModel {
         this.initialMinImaginary += (y1Frac*absoluteValueY);
         System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
         
-        update();   
+        update(); //inform the viewer(s)   
     }
 
+    /**
+     * This shifts the bounds of the mandelbrot set based on a click away from the centre of the image shifting the image and effectively panning the image.
+     * 
+     * @param shiftX the amount to offsett the reals
+     * @param shiftY the amount to offset the imaginary numbers
+     */
     public void pan(double shiftX, double shiftY) {
         System.out.println("We are PANNING///////////");
         saveCurrentState();
@@ -191,27 +238,43 @@ public class MandelbrotModel {
     }
 
 
+    /**
+     * Calculates the amount of zoom/ magnification.
+     * 
+     * @param zoomArea the area of the zoom selction area
+     */
+
     public void calculateMagnifcation(int zoomArea) {
         if (magnification == (double) 0){
             magnification = ( (double) (xResolution * yResolution) / (double) zoomArea );
 
-        } else{
+        } else{ //continuously increased the magnificcation if one already exists
             magnification = ((double) (xResolution * yResolution)/ (double) zoomArea ) * magnification;
         }
         
     }
 
+    /**
+     * Getter for the magnnification amount
+     * 
+     * @return the amount of zoom/magnification
+     */
     public double getMagnification(){
         return Math.round(magnification);
     }
 
+    
+    /**
+     * This is the undo method. It restores the values of the parameters to that of the most recent state.
+     */
     public void resetToPreviousState(){
         
 
         if (stackOfValues.isEmpty()){
+            //if undo is empty it means we are in the first state so just in case ensure that.
             resetState();
         } else{
-            redoStack.push(returnCurrentState());
+            redoStack.push(returnCurrentState()); //this is dpne just incase a redo is needed.
             double[] tempArray = stackOfValues.pop();
             
             initialMinReal = tempArray[0];
@@ -228,6 +291,10 @@ public class MandelbrotModel {
         }
 
     }
+
+    /**
+     * Restores the state of the instance to the iniitial default values.
+     */
 
     public void resetState(){
         
@@ -247,9 +314,13 @@ public class MandelbrotModel {
         redoStack.clear();
         stackOfValues.clear();
 
-        update();
+        update(); //informs the views
 
     }
+
+    /**
+     * This reverses the effects of undo by getting from the redo stack.
+     */
 
     public void redo(){
 
@@ -270,6 +341,10 @@ public class MandelbrotModel {
 
     }
 
+    /**
+     * a setter method for the controller to alter the max_iteration. The texts suitability is check before it arrives here.
+     * @param text the value to be used for the max iteration
+     */
     public void setMax(String text) {
         saveCurrentState();
         max_iteration = Integer.parseInt(text);
@@ -277,21 +352,46 @@ public class MandelbrotModel {
         update();
     }
 
+    /**
+     * Getter method for the max iterations.
+     * 
+     * @return a string of the max iteration number
+     */
     public String getMax() {
         return String.valueOf(max_iteration);
     }
 
+    /**
+     * Getter method for the minimum real bound.
+     * 
+     * @return a string of the minimum real bound
+     */
     public String getMinReal() {
         return String.valueOf(initialMinReal);
     }
 
+    /**
+     * Getter method to return the maximum real bound.
+     * @return a string of the maximum real bound.
+     */
     public String getMaxReal() {
         return String.valueOf(initialMaxReal);
     }
 
+    /**
+     * Getter method to return the minimum imaginary bound
+     * 
+     * @return a string value of the minimum imaginay bound
+     */
     public String getMinImaginary() {
         return String.valueOf(initialMinImaginary);
     }
+
+    /**
+     * a getter method to return the maximum imaginary bound.
+     * 
+     * @return a string value of the maximum imaginay bound
+     */
 
     public String getMaxImaginary() {
         return String.valueOf(initialMaxImaginary);
