@@ -6,7 +6,7 @@ import java.awt.Graphics;
 import javax.swing.JPanel;
 
 /**
- * This class is soleley to override the paint method and draw a zoom area square.
+ * This class is solely to override the paint method and draw a zoom area square.
  * 
  * @author 220034617
  * 

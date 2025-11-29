@@ -220,16 +220,16 @@ public class MandelbrotModel {
         
         //this.initialMaxReal = this.initialMinReal  +(mouseReleasedFromTopX*absoluteValueX);
         
-        this.initialMinReal  += (shiftX*(absoluteValueX/2));
+        this.initialMinReal  -= (shiftX*(absoluteValueX/2));
         System.out.println("The value of shiftX is: " + shiftX + ". The value in psca eis : " + shiftX*(absoluteValueX/2));
-        this.initialMaxReal  += (shiftX*(absoluteValueX/2));
+        this.initialMaxReal  -= (shiftX*(absoluteValueX/2));
         System.out.println("INITIAL Max REAL: " + initialMaxReal);
         System.out.println("INITIAL MIN REAL: " + initialMinReal);
         
         //this.initialMaxImaginary = this.initialMinImaginary + (mouseReleasedFromTopY*absoluteValueY);
         
-        this.initialMinImaginary += (shiftY*(absoluteValueY/2));
-        this.initialMaxImaginary += (shiftY*(absoluteValueY/2));
+        this.initialMinImaginary -= (shiftY*(absoluteValueY/2));
+        this.initialMaxImaginary -= (shiftY*(absoluteValueY/2));
         System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
         System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
         
@@ -399,26 +399,6 @@ public class MandelbrotModel {
 
     
 
-
-
-    /**
-     * Could help for pan!
-     *     public void zoom(double mouseEnteredFromLeftX, double mouseEnteredfromLeftY, double mouseReleasedFromTopX, double mouseReleasedFromTopY) {
-        
-       double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
-       System.out.print("Absolute value x: " + absoluteValueX);
-       double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
-
-       this.initialMinReal  += (mouseEnteredFromLeftX*absoluteValueX);
-       System.out.println("INITIAL MIN REAL: " + initialMinReal);
-       this.initialMaxReal += (mouseReleasedFromTopX*absoluteValueX);
-
-       this.initialMinImaginary += (mouseEnteredfromLeftY*absoluteValueY);
-       this.initialMaxImaginary += (mouseReleasedFromTopY*absoluteValueY);
-        
-    }
-     * 
-     */
 
 
 
