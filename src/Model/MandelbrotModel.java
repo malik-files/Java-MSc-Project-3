@@ -125,8 +125,7 @@ public class MandelbrotModel {
 
         //////////start of adapted code/////////
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-        System.out.println("The rbg in black is : " + Color.BLACK.getRGB());
-        System.out.println("The rbg in WHITE is : " + Color.WHITE.getRGB());
+  
         
         if (colour == Color.BLACK.getRGB()) {
             for (int row = 0; row < height; row++) {
@@ -184,22 +183,22 @@ public class MandelbrotModel {
      * @param y2Frac how far in the x-axis the zoom box ends
      */
     public void zoom(double x1Frac, double y1Frac, double x2Frac, double y2Frac) {
-        System.out.println("We are zooming///////////");
+     
         saveCurrentState();
         double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
-        System.out.println("Absolute value x: " + absoluteValueX);
+       
         double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
 
         
         this.initialMaxReal -= (absoluteValueX - (x2Frac*absoluteValueX));
-        System.out.println("INITIAL Max REAL: " + initialMaxReal);
+    
         this.initialMinReal  += (x1Frac*absoluteValueX);
-        System.out.println("INITIAL MIN REAL: " + initialMinReal);
+    
         
         this.initialMaxImaginary -= (absoluteValueY - (y2Frac*absoluteValueY));
-        System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
+       
         this.initialMinImaginary += (y1Frac*absoluteValueY);
-        System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
+       
         
         update(); //inform the viewer(s)   
     }
@@ -211,27 +210,25 @@ public class MandelbrotModel {
      * @param shiftY the amount to offset the imaginary numbers
      */
     public void pan(double shiftX, double shiftY) {
-        System.out.println("We are PANNING///////////");
+      
         saveCurrentState();
         double absoluteValueX =  Math.abs(initialMaxReal - initialMinReal);
-        System.out.println("Absolute value x: " + absoluteValueX);
+      
         double absoluteValueY =  Math.abs(initialMaxImaginary - initialMinImaginary);
 
         
         //this.initialMaxReal = this.initialMinReal  +(mouseReleasedFromTopX*absoluteValueX);
         
         this.initialMinReal  -= (shiftX*(absoluteValueX/2));
-        System.out.println("The value of shiftX is: " + shiftX + ". The value in psca eis : " + shiftX*(absoluteValueX/2));
+
         this.initialMaxReal  -= (shiftX*(absoluteValueX/2));
-        System.out.println("INITIAL Max REAL: " + initialMaxReal);
-        System.out.println("INITIAL MIN REAL: " + initialMinReal);
+
         
         //this.initialMaxImaginary = this.initialMinImaginary + (mouseReleasedFromTopY*absoluteValueY);
         
         this.initialMinImaginary -= (shiftY*(absoluteValueY/2));
         this.initialMaxImaginary -= (shiftY*(absoluteValueY/2));
-        System.out.println("INITIAL max imaginary: " + initialMaxImaginary);
-        System.out.println("INITIAL MIN imaginary: " + initialMaxReal);
+
         
         
         update();
@@ -325,7 +322,7 @@ public class MandelbrotModel {
     public void redo(){
 
         saveCurrentState();
-        System.out.println("The size of redoStaxk: is: " + redoStack.size());
+
         double[] tempArray = redoStack.pop();
         initialMinReal = tempArray[0];
         initialMaxReal = tempArray[1];

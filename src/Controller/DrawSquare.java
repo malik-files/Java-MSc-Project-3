@@ -42,8 +42,7 @@ public class DrawSquare extends JPanel {
      */
     @Override
     public void paint(Graphics g) {
-        //System.out.println(img.getHeight());
-        //System.out.println(img.getWidth());
+
         g.setColor(Color.PINK);
         g.drawRect(x_1,y_1,x-x_1,y-y_1);
     }

@@ -280,7 +280,6 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         
         if (e.getSource() == blueButton) {
 
-            System.out.println("blue selected");
             controller.setColor("blue");
 
         } else if (e.getSource() == redButton) {
@@ -354,7 +353,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
      * This keeps track of where the mouse is initially clicked and not released yet. 
      * 
      *
-     * @param e
+     * @param e a mouse event object containing coordinates
      */
     @Override
     public void mousePressed(MouseEvent e) {
@@ -366,7 +365,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
 
     /** 
      * Tracks where a mouse is released. This is used to keep track of where the zoom selection area ends and so where to have the zoom.
-     * @param e
+     * @param e a mouse event object containing coordinates
      */
     @Override
     public void mouseReleased(MouseEvent e) {
@@ -420,7 +419,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
     /** 
      * This tracks the data of a mouse moving. It is required for MouseListener Interface.
      * 
-     * @param e a mouse event
+     * @param e a mouse event object
      */
     @Override
     public void mouseMoved(MouseEvent e) {
@@ -468,7 +467,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         setView.add(zoomLabel);
         zoomLabel.setText("zoom estimation: x" + model.getMagnification());
         setView.add(exPanel);
-        System.out.println(model.getMagnification());
+
 
         updateTextFields();
 
