@@ -1,8 +1,8 @@
-package Controller;
+package controller;
 
 import java.awt.image.BufferedImage;
 
-import Model.MandelbrotModel;
+import model.MandelbrotModel;
 
 /**
  * This class is used to create a a controller object that will interact with both the model and the view.
@@ -21,12 +21,12 @@ public class MandelbrotController {
      * @param model the MandelbrotModel object to be interacted with
      */
 
-    public MandelbrotController( MandelbrotModel model) {
+    public MandelbrotController(MandelbrotModel model) {
         this.model = model;
     }
 
     /** 
-     * Calculates the decimal values of how far in the points of the rectangle are 
+     * Calculates the decimal values of how far in the points of the rectangle are
      * and uses that to calculate the zoom area as well as calls the the model zoom to do the new calculation.
      * 
      * @param mouseEnteredX where the rectangle starts in the x-axis
@@ -36,18 +36,16 @@ public class MandelbrotController {
      */
     public void zoom(int mouseEnteredX, int mouseEnteredY, int mouseReleasedX, int mouseReleasedY) {
         // calculates how in the points are in terms of a decimal
-        double x1Frac = (double) mouseEnteredX/800.0;
-        double y1Frac = (double) mouseEnteredY/800.0;
-        double x2Frac = (double) mouseReleasedX/800.0;
-        double y2Frac = (double) mouseReleasedY/800.0;
+        final double resolutionSize = 800.0;
+        double x1Frac = (double) mouseEnteredX / resolutionSize;
+        double y1Frac = (double) mouseEnteredY / resolutionSize;
+        double x2Frac = (double) mouseReleasedX / resolutionSize;
+        double y2Frac = (double) mouseReleasedY / resolutionSize;
 
 
         int zoomArea = Math.abs(mouseReleasedX - mouseEnteredX) * Math.abs(mouseReleasedY - mouseEnteredY);
         model.calculateMagnifcation(zoomArea);
-     
-        model.zoom(x1Frac, y1Frac, x2Frac, y2Frac);
-        
-        
+        model.zoom(x1Frac, y1Frac, x2Frac, y2Frac);  
     }
 
     /** 
@@ -71,19 +69,18 @@ public class MandelbrotController {
      * @param height height of the zoom
      * @return ExPanel
      */
-    public ExPanel zoomEstimate(int mouseEnteredX, int mouseEnteredY, int width, int height ) {
+    public ExPanel zoomEstimate(int mouseEnteredX, int mouseEnteredY, int width, int height) {
         BufferedImage newImg = (model.getImage()).getSubimage(mouseEnteredX, mouseEnteredY, width, height);
         ExPanel exPanel = new ExPanel(newImg);
         return exPanel;
     }
 
     /**
-     * Calls the model's undo function
+     * Calls the model's undo function.
      */
 
     public void resetPreviousState() {
         model.resetToPreviousState();
-       
     }
 
     /**
@@ -97,7 +94,7 @@ public class MandelbrotController {
      * Redoes the action after an undo.
      */
 
-    public void redo(){
+    public void redo() {
         model.redo();
     }
 
@@ -118,6 +115,4 @@ public class MandelbrotController {
     public void setColor(String colour) {
         model.setColor(colour);
     }
-
-    
 }

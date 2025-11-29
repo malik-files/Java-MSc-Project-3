@@ -1,4 +1,4 @@
-package Controller;
+package controller;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -28,7 +28,6 @@ public class DrawSquare extends JPanel {
      * @param movementY the bottom right y-axis value of the recatngle
      */
     public DrawSquare(int mouseEnteredX, int mouseEnteredY, int movementX, int movementY) {
-        
         this.x_1 = mouseEnteredX;
         this.y_1 = mouseEnteredY;
         this.x = movementX;
@@ -42,9 +41,7 @@ public class DrawSquare extends JPanel {
      */
     @Override
     public void paint(Graphics g) {
-
         g.setColor(Color.PINK);
-        g.drawRect(x_1,y_1,x-x_1,y-y_1);
+        g.drawRect(x_1, y_1, x - x_1, y - y_1);
     }
-    
 }

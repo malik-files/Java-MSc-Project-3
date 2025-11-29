@@ -1,4 +1,4 @@
-package Model;
+package model;
 /* 
 Copyright (c) 2025, Jon Lewis <jon.lewis@st-andrews.ac.uk>
 All rights reserved.

@@ -1,4 +1,4 @@
-package View;
+package view;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
@@ -19,10 +19,10 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-import Controller.DrawSquare;
-import Controller.ExPanel;
-import Controller.MandelbrotController;
-import Model.MandelbrotModel;
+import controller.DrawSquare;
+import controller.ExPanel;
+import controller.MandelbrotController;
+import model.MandelbrotModel;
 
 /**
  * A class to creeate a GUI for the mandelbrot explorer model.
@@ -33,7 +33,7 @@ import Model.MandelbrotModel;
  */
 
 
-public class MandelbrotGuiView implements PropertyChangeListener, ActionListener, MouseListener, MouseMotionListener{
+public class MandelbrotGuiView implements PropertyChangeListener, ActionListener, MouseListener, MouseMotionListener {
 
     private MandelbrotModel model;
     private MandelbrotController controller;
@@ -187,7 +187,6 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         redButton = new JButton("Red");
         blackButton = new JButton("Black");
         
-        //setControls.add(zoomEstimateButton);
         setControls.add(blueButton);
         setControls.add(redButton);
         setControls.add(blackButton);
@@ -200,7 +199,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
     }
 
     /**
-     * Adds the elements to the entry Jpanel
+     * Adds the elements to the entry JPanel.
      */
     private void addEntryElements() {
         intMinRealLabel = new JLabel("Min Real");
@@ -213,7 +212,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         intMaxImaginaryTextField = new JTextField(10);
 
         updateTextFields();
-        
+
         enterValuesButton = new JButton("Calculate");
         saveImageButton = new JButton("Export Image");
         /* 
@@ -227,7 +226,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         setEntries.add(intMaxImaginaryTextField);
         setEntries.add(enterValuesButton);
         */
-        setEntries.add(saveImageButton);        
+        setEntries.add(saveImageButton);    
     }
 
     /** 
@@ -247,13 +246,8 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         saveImageButton.addActionListener(al);
         enterValuesButton.addActionListener(al);
     }
-       
 
-  
-
-     
-    
-    /** Displays a new updated scene i.e the new mandelbrot ste the right parameters. Called by model whenever a value updates. 
+    /** Displays a new updated scene i.e the new mandelbrot ste the right parameters. Called by model whenever a value updates.
      * 
      * @param event the event information passed from model
     */
@@ -261,7 +255,6 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
     
     public void propertyChange(PropertyChangeEvent event) {
         // event has the new value written into it
-        
         
         SwingUtilities.invokeLater(
                 new Runnable() {
@@ -275,9 +268,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
      * Checks the source of an action event (button pressed) and performs the appropriate action based on the button.
      * @param e a action event object
      */
-   
     public void actionPerformed(ActionEvent e) {
-        
         if (e.getSource() == blueButton) {
 
             controller.setColor("blue");
@@ -305,10 +296,10 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
             //Creates the image and if there is an issue produces a dialogue box to inform the user.
             try {
 
-                //get the image 
+                //get the image
                 BufferedImage imageForSaving = model.getImage();
                 File outputFile = new File("savedCS5001-p3Image.png");
-                ImageIO.write(imageForSaving,"png", outputFile);
+                ImageIO.write(imageForSaving, "png", outputFile);
 
             } catch (IOException i) {
 
@@ -321,19 +312,15 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
                 Integer.parseInt(valueField.getText());
                 controller.changeMax(valueField.getText());
 
-            } catch (Exception v){
+            } catch (Exception v) {
 
                 //catches an exception if an unexceptable value is entered for Max Iterations and returns a message box to let the user know thsis
                 valueField.setText(model.getMax());
                 setControls.revalidate();
                 setControls.repaint();
                 JOptionPane.showMessageDialog(mainFrame, "Please enter an integer", "Max Iteration Warning", JOptionPane.WARNING_MESSAGE);
-
             } 
-            
         } 
-    
-
     }
 
 
@@ -346,11 +333,11 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         //mouseClickedInScene variables are updated from mousePressed() so no need to update here too.
 
         //The calculation below is getting the point in the scene relative to the centre of the 800 x 800 scene.
-        double[] vectorValue = {(double) (mouseClickedInSceneX - 400)/400, (double) (mouseReleasedY - 400)/400};
+        double[] vectorValue = {(double) (mouseClickedInSceneX - 400) / 400, (double) (mouseReleasedY - 400) / 400};
         controller.pan(vectorValue);
     }
     /** 
-     * This keeps track of where the mouse is initially clicked and not released yet. 
+     * This keeps track of where the mouse is initially clicked and not released yet.
      * 
      *
      * @param e a mouse event object containing coordinates
@@ -358,8 +345,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
     @Override
     public void mousePressed(MouseEvent e) {
         mouseClickedInSceneX = e.getX();
-        mouseClickedInSceneY = e.getY();
-        
+        mouseClickedInSceneY = e.getY(); 
     }
 
 
@@ -369,17 +355,13 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
      */
     @Override
     public void mouseReleased(MouseEvent e) {
-        
         mouseReleasedX = e.getX();
         mouseReleasedY = e.getY();
         
         //This condition is to disway clicks from becoming tiny zooms as there was an earlier bug.
         if (!(mouseClickedInSceneX == mouseReleasedX && mouseReleasedY == mouseClickedInSceneY)) {
             controller.zoom(mouseClickedInSceneX, mouseClickedInSceneY, mouseReleasedX, mouseReleasedY);
-        }
-
-
-        
+        } 
     }
     /** 
      * A required method from the MouseAction interface that is not implemented here fully. It tracks where a mouse enters the scene.
@@ -388,7 +370,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
      */
     @Override
     public void mouseEntered(MouseEvent e) {
-      
+
     }
     /** 
      * A reuqired method from MouseAction interface that is not implemented here fully.
@@ -396,8 +378,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
      */
     @Override
     public void mouseExited(MouseEvent e) {
-        
-        
+
     }
     /** 
      * This tracks the mouse dragging. It is used to help draw the selection area rectangle for a zoom.
@@ -411,7 +392,6 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
 
         //calls draw square to dynamically draw the rectangle zoom selection area
         drawSquare = new DrawSquare(mouseClickedInSceneX, mouseClickedInSceneY, mouseDraggedX, mouseDraggedY);
-        
         drawSquareInScene();
 
     }
@@ -423,7 +403,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
      */
     @Override
     public void mouseMoved(MouseEvent e) {
-        
+
     }
 
     /**
@@ -439,16 +419,15 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         setView.add(exPanel);
         zoomLabel.setText("zoom estimation: x" + model.getMagnification());
         valueField.setText(model.getMax());
-       
 
         /*
-        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019. 
+        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019.
         Available: https://stackoverflow.com/q/54184898 Last Accessed: 28/11/2025.
         */
         ///////start of adapted code///////
-        //this revalidates the content hierarchy up to the nearest root. 
+        //this revalidates the content hierarchy up to the nearest root.
         //Author: Oracle Source: https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#revalidate-- Last accessed: 28/11/2025
-        setView.revalidate(); 
+        setView.revalidate();
         setView.repaint();
 
         /////end of adapted code/////////
@@ -458,7 +437,6 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
      *  Redraws the gui view with the accurate value of the mandelbrot set.
      * 
      */
-    
     private void drawScene() {
 
         setView.removeAll(); // clears the view containing the mandelbrot set
@@ -472,7 +450,7 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         updateTextFields();
 
         /*
-        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019. 
+        The following code was adapted from this stack overflow question from nullpointer on 14/01/2019.
         Available: https://stackoverflow.com/q/54184898 Last Accessed: 28/11/2025.
         */
         ///////start of adapted code///////
@@ -483,7 +461,6 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         setEntries.revalidate();
         setEntries.repaint();
         ///////end of adapted code///////
-        
     }
 
 
@@ -501,5 +478,4 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         intMaxRealTextField.setText(model.getMaxReal());
         */
     }
-    
 }

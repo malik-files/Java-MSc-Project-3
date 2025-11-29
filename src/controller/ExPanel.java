@@ -1,4 +1,4 @@
-package Controller;
+package controller;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
@@ -32,9 +32,9 @@ public class ExPanel extends JPanel {
      */
     @Override
     public void paint(Graphics g) {
-
+        final int dimensionSize = 800;
         //This is the image drawn and it is the size of the window.
-        g.drawImage(img, 0, 0, 800,800, null);
+        g.drawImage(img, 0, 0, dimensionSize, dimensionSize, null);
     }
     
 }

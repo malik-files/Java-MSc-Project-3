@@ -1,8 +1,8 @@
 package main;
 
-import Controller.MandelbrotController;
-import Model.MandelbrotModel;
-import View.MandelbrotGuiView;
+import controller.MandelbrotController;
+import model.MandelbrotModel;
+import view.MandelbrotGuiView;
 
 /**
  * Main class to make the model, view and controller.
