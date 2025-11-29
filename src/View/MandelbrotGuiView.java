@@ -447,7 +447,9 @@ public class MandelbrotGuiView implements PropertyChangeListener, ActionListener
         Available: https://stackoverflow.com/q/54184898 Last Accessed: 28/11/2025.
         */
         ///////start of adapted code///////
-        setView.revalidate(); //this revalidates the content hierarchy up to the nearest root. source: https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#revalidate-- Lact accessed: 12/11/2025
+        //this revalidates the content hierarchy up to the nearest root. 
+        //Author: Oracle Source: https://docs.oracle.com/javase/8/docs/api/java/awt/Component.html#revalidate-- Last accessed: 28/11/2025
+        setView.revalidate(); 
         setView.repaint();
 
         /////end of adapted code/////////
