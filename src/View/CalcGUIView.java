@@ -24,6 +24,7 @@ import Controller.ExPanel;
 import Controller.MandelbrotController;
 import Model.MandelbrotModel;
 
+
 public class CalcGUIView implements PropertyChangeListener, ActionListener, MouseListener, MouseMotionListener{
 
     private MandelbrotModel model;
@@ -75,6 +76,9 @@ public class CalcGUIView implements PropertyChangeListener, ActionListener, Mous
     private int mouseEnteredY;
     private int mouseReleasedX;
     private int mouseReleasedY;
+
+
+
 
     public CalcGUIView(MandelbrotModel model, MandelbrotController controller) {
         this.model = model;
